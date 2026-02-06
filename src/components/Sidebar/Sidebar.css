@@ -1,0 +1,126 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  min-width: 240px;
+  background-color: var(--white);
+  border-right: 1px solid var(--border-color);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm) 0;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 10px var(--spacing-md);
+  color: var(--gray-dark);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.1s;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-link:hover {
+  background-color: var(--gray-lightest);
+  text-decoration: none;
+}
+
+.sidebar-link.active {
+  background-color: var(--primary-blue-light);
+  border-left-color: var(--primary-blue);
+  color: var(--primary-blue-dark);
+  font-weight: 600;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.sidebar-section {
+  margin-top: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-md);
+  background: none;
+  border: none;
+  color: var(--gray-medium);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: color 0.1s;
+}
+
+.sidebar-section-header:hover {
+  color: var(--gray-dark);
+}
+
+.sidebar-section-header .chevron {
+  margin-left: auto;
+}
+
+.sidebar-section-content {
+  padding: 0 0 var(--spacing-sm);
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 8px var(--spacing-md) 8px var(--spacing-lg);
+  color: var(--gray-medium);
+  font-size: 13px;
+  text-decoration: none;
+  transition: all 0.1s;
+}
+
+.sidebar-item:hover {
+  background-color: var(--gray-lightest);
+  color: var(--gray-dark);
+  text-decoration: none;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--spacing-md);
+  border-top: 1px solid var(--border-color);
+}
+
+.sidebar-version {
+  font-size: 11px;
+  color: var(--gray-light);
+  margin-bottom: var(--spacing-sm);
+  padding-left: var(--spacing-sm);
+}
+
+.sidebar-settings {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm);
+  background: none;
+  border: none;
+  color: var(--gray-medium);
+  font-size: 13px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.sidebar-settings:hover {
+  background-color: var(--gray-lightest);
+  color: var(--gray-dark);
+}
