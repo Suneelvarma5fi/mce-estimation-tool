@@ -7,6 +7,7 @@ import AdminHub from './pages/Admin/AdminHub'
 import AdminEditIndicator from './pages/Admin/AdminEditIndicator'
 import ReaderReference from './pages/Reader/ReaderReference'
 import LeadsList from './pages/Estimator/LeadsList'
+import ConnectionTest from './components/ConnectionTest/ConnectionTest'
 import './App.css'
 
 // Create context for user role
@@ -206,6 +207,9 @@ function App() {
             
             {/* Reader Routes */}
             <Route path="/reference" element={<ReaderReference />} />
+            
+            {/* Dev/Admin Routes */}
+            <Route path="/connection-test" element={<ConnectionTest />} />
           </Routes>
         </Layout>
       </Router>

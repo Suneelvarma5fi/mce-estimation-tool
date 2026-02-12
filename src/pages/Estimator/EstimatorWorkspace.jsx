@@ -8,8 +8,10 @@ import {
   MessageSquare,
   AlertCircle,
   CheckCircle2,
-  Info
+  Info,
+  Loader2
 } from 'lucide-react'
+import { generateProposal } from '../../utils/generateProposal'
 import './EstimatorWorkspace.css'
 
 function EstimatorWorkspace() {
@@ -44,6 +46,7 @@ function EstimatorWorkspace() {
     jiraTicket: isSimulation ? null : 'MCE-' + Math.floor(Math.random() * 900 + 100),
   })
   const [showCommentFor, setShowCommentFor] = useState(null)
+  const [isGenerating, setIsGenerating] = useState(false)
 
   const currentCategory = categoryList[currentCategoryIndex]
   const currentIndicators = categories[currentCategory] || []
@@ -103,8 +106,24 @@ function EstimatorWorkspace() {
     }
   }
 
-  const handleGenerateProposal = () => {
-    alert('Generating proposal document... (This would create a PDF in a real implementation)')
+  const handleGenerateProposal = async () => {
+    setIsGenerating(true)
+    try {
+      const filename = await generateProposal({
+        projectInfo,
+        selections,
+        comments,
+        indicators,
+        totals
+      })
+      // Show success feedback
+      alert(`Proposal generated successfully!\n\nFile: ${filename}`)
+    } catch (error) {
+      console.error('Error generating proposal:', error)
+      alert('Error generating proposal. Please try again.')
+    } finally {
+      setIsGenerating(false)
+    }
   }
 
   return (
@@ -319,9 +338,19 @@ function EstimatorWorkspace() {
             <button 
               className="btn btn-primary"
               onClick={handleGenerateProposal}
+              disabled={isGenerating || totals.selectedCount === 0}
             >
-              <FileDown size={18} />
-              Generate Proposal
+              {isGenerating ? (
+                <>
+                  <Loader2 size={18} className="spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <FileDown size={18} />
+                  Generate Proposal
+                </>
+              )}
             </button>
           ) : (
             <button 

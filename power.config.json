@@ -1,0 +1,17 @@
+{
+  "appId": "13eb8da2-aa85-4903-a561-1fdd438303ad",
+  "appDisplayName": "MCE Estimation Tool",
+  "description": null,
+  "environmentId": "0481c8d6-5203-4308-a186-824cdf4f517e",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "logoPath": "Default",
+  "localAppUrl": "http://localhost:3000/",
+  "region": "prod",
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionId": "28490c975ba5495c9e483475f36f7a48"
+    }
+  },
+  "databaseReferences": {}
+}
